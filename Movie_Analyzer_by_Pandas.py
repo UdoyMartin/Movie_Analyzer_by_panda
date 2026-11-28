@@ -147,3 +147,37 @@ print('\n Pivot Table:\n', pivot_table)
 crosstab= pd.crosstab(movies["genre"], movies["blockbuster"])
 print('\n Crosstab ( genre vs blockbuster):\n', crosstab)
 
+#step 9 - merging & joining
+print('\n STEP 9 - Merging & Joining \n')
+
+cast_df= pd.DataFrame({
+    "title": ["Inception", "Titanic", "The Dark Knight", "Avatar",
+              "Interstellar", "Parasite", "The Avengers", "Joker",
+              "Avengers: Endgame", "The Lion King"],
+              "actor": ["Leonardo DiCaprio", "Kate Winslet", "Christian Bale", "Sam Worthington",
+                         "Matthew McConaughey", "Song Kang-ho", "Robert Downey Jr.", "Joaquin Phoenix",
+                         "Chris Evans", "Donald Glover"]
+                         
+})
+
+inner_merged= pd.merge(movies, cast_df, on="title", how="inner")
+print('\n Inner Merge:\n', inner_merged[["title", "actor"]])
+
+left_merged= pd.merge(movies, cast_df, on="title", how="left")
+print('\n Left Merge:\n', left_merged[["title", "actor"]])
+
+extra_movies= pd.DataFrame({
+    "title": ["Dune", "Dunkirk"],
+    "release_date": ["2021-07-16", "2017-12-19"],
+    "country": ["USA", "USA"]
+})
+
+allmovies= pd.concat([movies, extra_movies], ignore_index=True, sort=False)
+print(f'\n pd.concat: {len(movies[["title", "release_date"]])} + {len(extra_movies[["title", "release_date"]])} = {len(allmovies[["title", "release_date"]])}')
+print('\n All Movies:\n', allmovies[["title", "release_date", "country"]])
+
+#step 10 - string operations
+print('\n STEP 10 - String Operations \n')
+
+print('\n movies["title"].str.upper():\n', movies["title"].str.upper())
+print('\n movies["title"].str.contains("Avengers):\n', movies["title"].str.contains("Avengers"))
